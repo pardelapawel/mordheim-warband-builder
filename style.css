@@ -3526,3 +3526,6 @@ textarea { field-sizing:content; min-height:3.2em; overflow:hidden }
   .band-name[data-length=mid] { font-size:36px }
   .band-name[data-length=long] { font-size:30px }
 }
+
+/* recruiting: the band value is shown against the 500 zk starting gold; red once it is over */
+:root .totals strong.over-budget,:root .totals strong.over-budget small { color:var(--red) }

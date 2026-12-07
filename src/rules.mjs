@@ -1,4 +1,4 @@
-import {summary,templateFor,slug,number,label} from './model.mjs';
+import {summary,templateFor,slug,number,label,startingBudget} from './model.mjs';
 import {getTemplateStartingSkillEntries,getSkillEntryNames,isSkillAllowedForTemplate} from './skills.mjs';
 import {canBuyMutations, requiresMutation, mutationFor} from './progression.mjs';
 import {fighterTemplate,hasSkill,isCaster,isLeader,isLeaderModel,skillRestriction,specialSkillNames} from './eligibility.mjs';
@@ -57,7 +57,8 @@ export function validateBand(band,catalog) {
   if(dwarfAllowance?heroCount>5:heroCount+(animals.length?1:0)>6) add(dwarfAllowance?'Krasnoludzki Szlachcic pozwala na najwyżej pięciu Herosów oraz jeden rodzaj Zwierzaków.':'Przekroczono limit 6 miejsc (zwierzaki jednego typu zajmują jedno miejsce).');
   if(new Set(animals.map(t=>t.name)).size>1) add('Banda może mieć zwierzaki tylko jednego typu.');
   for(const role of ['Czarodziej','Specjalny']) if(templates.filter(t=>t?.type===role).length>1) add(`Dozwolony jest najwyżej jeden wojownik: ${role}.`);
-  if(band.phase!=='campaign' && summary(band,catalog).cost>500) add('Koszt przekracza 500 zk przewidziane dla bandy początkowej.',null,'warning');
+  const budget=startingBudget(band,summary(band,catalog).cost);
+  if(budget?.over) add(`Koszt przekracza ${budget.limit} zk przewidziane dla bandy początkowej.`,null,'warning');
   band.fighters.forEach((f,index)=>{
     const t=templates[index];
     if(!t){add('Nieznany typ wojownika. Wybierz szablon w edytorze.',f.id);return;}
