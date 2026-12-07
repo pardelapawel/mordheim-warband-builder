@@ -198,6 +198,14 @@ main {
   text-decoration-color:currentColor;
 }
 
+/* small old-print marks before each link: a triangle mark, a blackletter F, a quill (SVG, so the link underline skips them) */
+.resource-links .link-icon {
+  flex:none;
+  width:18px;
+  height:18px;
+  opacity:.9
+}
+
 .resource-links a:focus-visible {
   outline:2px solid var(--accent);
   outline-offset:3px;
