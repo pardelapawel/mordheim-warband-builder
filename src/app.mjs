@@ -1,4 +1,4 @@
-import {RULE_SETS,RULE_SET_BAND_TYPES,DEFAULT_RULE_SET,mutationChoices,exportBand,normalizePictureCrop,STAT_KEYS,STAT_LABELS,BAND_TYPES,bandTitle,newBand,retypeEmptyBand,createFighter,duplicateFighter,fighterCost,summary,normalizeBand,templateFor,skillChoices,glossaryEntries,ensureLeader,textExport,number,uid,label} from './model.mjs';
+import {RULE_SETS,RULE_SET_BAND_TYPES,DEFAULT_RULE_SET,mutationChoices,exportBand,normalizePictureCrop,STAT_KEYS,STAT_LABELS,BAND_TYPES,bandTitle,newBand,retypeEmptyBand,startingBudget,createFighter,duplicateFighter,fighterCost,summary,normalizeBand,templateFor,skillChoices,glossaryEntries,ensureLeader,textExport,number,uid,label} from './model.mjs';
 import {panPictureCrop,pictureCropRect} from './picture.mjs';
 import {loadCatalog} from './catalog.mjs';
 import {readLibrary,writeLibrary,encodeShare,decodeShare,STORAGE_KEY} from './storage.mjs';
@@ -155,7 +155,7 @@ function renderRoster(refreshRows=true){
   $('show-pictures').checked=band.showPictures!==false;
   $('roster').classList.toggle('pictures-visible',band.showPictures!==false);
   const totals=summary(band,catalog);messages=validateBand(band,catalog);
-  $('total-count').textContent=totals.count;$('total-cost').innerHTML=`${totals.cost} <small>zk</small>`;$('total-rating').textContent=totals.rating;
+  $('total-count').textContent=totals.count;const budget=startingBudget(band,totals.cost);$('total-cost').innerHTML=budget?`${totals.cost} <small>/ ${budget.limit} zk</small>`:`${totals.cost} <small>zk</small>`;$('total-cost').classList.toggle('over-budget',!!budget?.over);$('total-cost').title=budget?(budget.over?`Przekroczono ${budget.limit} zk na start bandy`:`Zostało ${budget.limit-totals.cost} zk z ${budget.limit} zk na start bandy`):'';$('total-rating').textContent=totals.rating;
   $('roster-count').textContent=totals.count?`/ ${totals.count}`:'';$('band-type-label').textContent=bandTitle(band);
   if(refreshRows)renderRows();
   else $('roster').querySelectorAll('.fighter-row').forEach(row=>{const count=messages.filter(m=>m.fighterId===row.dataset.id).length;row.querySelector('.row-warning').textContent=count?warningCount(count):'';});

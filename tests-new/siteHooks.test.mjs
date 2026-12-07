@@ -44,7 +44,14 @@ test('app code does not depend on the counter',()=>{
 test('feedback link opens the form',()=>{
   const nav=html.match(/<nav class="resource-links no-print"[\s\S]*?<\/nav>/);
   assert.ok(nav,'resource-links nav present');
-  assert.ok(nav[0].includes('<a href="https://tally.so/r/ArBL1D" target="_blank" rel="noopener noreferrer">Zgłoś błąd lub pomysł</a>'));
+  assert.match(nav[0],/<a href="https:\/\/tally\.so\/r\/ArBL1D" target="_blank" rel="noopener noreferrer">(<svg class="link-icon"[^]*?<\/svg>)?Zgłoś błąd lub pomysł<\/a>/);
+});
+
+test('each resource link has a decorative icon hidden from screen readers',()=>{
+  const nav=html.match(/<nav class="resource-links no-print"[\s\S]*?<\/nav>/)[0];
+  const links=nav.match(/<a [\s\S]*?<\/a>/g);
+  assert.equal(links.length,3);
+  for(const a of links)assert.match(a,/class="link-icon[^"]*"[^>]*aria-hidden="true"/);
 });
 
 test('published page keeps the counter',()=>{
