@@ -198,6 +198,14 @@ main {
   text-decoration-color:currentColor;
 }
 
+/* small old-print marks before each link: a triangle mark, a blackletter F, a quill (SVG, so the link underline skips them) */
+.resource-links .link-icon {
+  flex:none;
+  width:18px;
+  height:18px;
+  opacity:.9
+}
+
 .resource-links a:focus-visible {
   outline:2px solid var(--accent);
   outline-offset:3px;
@@ -3526,3 +3534,6 @@ textarea { field-sizing:content; min-height:3.2em; overflow:hidden }
   .band-name[data-length=mid] { font-size:36px }
   .band-name[data-length=long] { font-size:30px }
 }
+
+/* recruiting: the band value is shown against the 500 zk starting gold; red once it is over */
+:root .totals strong.over-budget,:root .totals strong.over-budget small { color:var(--red) }

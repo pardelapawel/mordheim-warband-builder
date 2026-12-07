@@ -12,6 +12,14 @@ export const BAND_TYPES = {awanturnicy:'Awanturnicy', sludzy_ciemnosci:'Słudzy 
 export const RULE_SETS = {dlugobrody:'Długobrody', krotkobrody:'Krótkobrody'};
 export const DEFAULT_RULE_SET = 'dlugobrody';
 // Band types each rule set ships in data/<id>/warbands/.
+// Gold for recruiting a new band (Długobrody p. 19: "Na zwerbowanie bandy masz 500gc").
+export const STARTING_GOLD = {dlugobrody:500, krotkobrody:500};
+// While recruiting, the band's value is measured against its starting gold; in the campaign there is no such limit.
+export function startingBudget(band, cost) {
+  if (band.phase === 'campaign') return null;
+  const limit = STARTING_GOLD[band.ruleSetId] ?? STARTING_GOLD[DEFAULT_RULE_SET];
+  return {limit, over: cost > limit};
+}
 export const RULE_SET_BAND_TYPES = {dlugobrody:['awanturnicy','sludzy_ciemnosci'], krotkobrody:['awanturnicy','sludzy_ciemnosci']};
 // Saves made before the rename store the old rule set ids; they are Długobrody bands.
 const LEGACY_RULE_SETS = ['Drachenfels','smocza_turnia'];
